@@ -6,6 +6,8 @@ import logoApp from "../assets/img/logo.svg";
 import { useLocation, NavLink } from "react-router-dom";
 const Header = () => {
   const location = useLocation;
+  console.log(location);
+
   return (
     <>
       <Navbar expand="lg" className="bg-body-tertiary">
