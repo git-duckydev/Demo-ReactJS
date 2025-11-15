@@ -2,13 +2,26 @@ import { useState } from "react";
 import { Button } from "react-bootstrap";
 import { Modal } from "react-bootstrap";
 import { Form } from "react-bootstrap";
+import { postCreateUser } from "../services/UserService";
+import { toast } from "react-toastify";
 
 const ModelAddNew = (props) => {
   const { show, handleClose } = props;
   const [name, setName] = useState("");
   const [job, setJob] = useState("");
-  const handleSaveUser = () => {
-    console.log(">> check state:  ", "name= ", name, "job: ", job);
+  const handleSaveUser = async () => {
+    let res = await postCreateUser(name, job);
+    if (res && res.id) {
+      toast.success("User is Created sucess");
+      handleClose();
+      setName("");
+      setJob("");
+      props.handUpdatetable({ first_name: name, id: res.id });
+      //sucess
+    } else {
+      // error
+      toast.error("An Error...");
+    }
   };
 
   return (

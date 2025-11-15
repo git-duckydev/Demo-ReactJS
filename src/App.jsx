@@ -1,37 +1,41 @@
-import { useState } from "react";
 import "./App.scss";
 import Header from "./components/Header";
-import ModelAddNew from "./components/ModelAddNew";
 import TableUsers from "./components/TableUser";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Container from "react-bootstrap/Container";
+import { ToastContainer } from "react-toastify";
+import Home from "./components/Home";
+import { Routes, Route, Link } from "react-router-dom";
+import Login from "./components/Login";
+import '@fortawesome/fontawesome-free/css/all.min.css';
+
 
 function App() {
-  const [isShowModelAddNew, setIsShowModelAddNew] = useState(false);
-  const handleClose = () => {
-    setIsShowModelAddNew(false);
-  };
-
   return (
     <>
       <div className="app-container">
-        <Header />
         <Container>
-          <div className="my-3 add-new">
-            <span>
-              <b>List User:</b>
-            </span>
-            <button
-              className="btn btn-success"
-              onClick={() => setIsShowModelAddNew(true)}
-            >
-              Add New User
-            </button>
-          </div>
-          <TableUsers />
+          <Header />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/users" element={<TableUsers />} />
+            <Route path="/login" element={<Login />} />
+          </Routes>
         </Container>
-        <ModelAddNew show={isShowModelAddNew} handleClose={handleClose} />
       </div>
+
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </>
   );
 }

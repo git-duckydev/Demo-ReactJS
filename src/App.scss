@@ -1,7 +1,68 @@
 .container {
-    .add-new {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+  .add-new {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.app-container {
+  .login-container {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+  }
+  .title {
+    text-align: center;
+    font-size: 23px;
+    font-weight: 600;
+    padding-top: 30px;
+  }
+  .lable {
+    font-weight: 600;
+    padding-bottom: 5px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px 5px;
+    outline: none;
+    margin-bottom: 7px;
+    border: none;
+    border-radius: 3px;
+    background: #1618230f;
+    padding-right: 35px;
+
+    &:hover {
+      background-color: #dedede;
+      border-color: dedede;
     }
+  }
+  button {
+    padding: 10px;
+    border-radius: 3px;
+    border: none;
+    outline: none;
+    &.active {
+      background-color: #fe2c55;
+      color: white;
+    }
+    button[disabled="disable"],
+    button:disabled {
+      cursor: not-allowed;
+    }
+  }
+  .back {
+    text-align: center;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+  .input-password {
+    position: relative;
+    i {
+      position: absolute;
+      top: 17px;
+      right: 10px;
+      cursor: pointer;
+    }
+  }
 }
